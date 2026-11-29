@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "nbe-sales-v147";
+const CACHE_NAME = "nbe-sales-v148";
 
 const FILES_TO_CACHE = [
   "/-nbe-sales/",
