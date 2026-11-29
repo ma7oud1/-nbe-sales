@@ -1841,6 +1841,12 @@ tr:hover td{background:rgba(53,214,154,.07)!important}
 .cs-live-stage video{width:100%;height:100%;object-fit:contain}.cs-live-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cs-live-hint{text-align:center;color:#dce9e2;font-size:13px;padding:13px 4px;min-height:44px}.cs-live-bottom{display:flex;justify-content:center;align-items:center;padding:10px 0 20px}.cs-live-shutter{width:76px;height:76px;border:5px solid #fff;border-radius:50%;background:#16a875;box-shadow:0 0 0 5px #ffffff35}.cs-live-shutter:disabled{opacity:.45}
 .cs-live-shutter:after{content:"";display:block;width:48px;height:48px;border:2px solid #fff;border-radius:50%;margin:auto}
+
+
+/* Clear keyboard focus for the main app without changing touch interactions */
+:focus-visible{outline:3px solid #0b70ad!important;outline-offset:3px!important}
+body.dark :focus-visible{outline-color:#f2c46d!important}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight!important;outline-offset:3px!important}}
 </style>
 </head>
 <body>
@@ -2774,7 +2780,7 @@ function exportLoanScheduleCSV(){
  const csv="\uFEFF"+[headers,...rows].map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
  const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="NBE_Loan_Installment_Schedule.csv";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ a.href=url;a.download="NBE_Loan_Installment_Schedule.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function printLoanSchedule(){
  if(!lastLoanSchedule.length){alert("احسب القرض أولاً لعرض جدول الأقساط.");return;}
